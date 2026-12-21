@@ -4,6 +4,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from copy import deepcopy
 from pathlib import Path
 from collections import Counter
+from greek import OUTLINES
 import pathops,unicodedata as ud
 
 t=TTFont('JBMMath-Regular.ttf',recalcTimestamp=False)
@@ -60,7 +61,7 @@ for n in sorted(set(cm.values())|stretch|set(pairs)|{x for x in t.getGlyphOrder(
     face=extra[int(root.startswith('m3_'))]
     code=int(root[3:7],16) if root.startswith(('m2_','m3_')) else None
     ref=face.getBestCmap().get(code)
-    if ref and not root.endswith('.dtls') and not face['glyf'][ref].isComposite():
+    if ref and code not in OUTLINES and not root.endswith('.dtls') and not face['glyf'][ref].isComposite():
         z=deepcopy(face['glyf'][ref]);z.removeHinting()
         if sep:z=stroke(z,4 if sub=='1' else 7,True)
         kind='extra'
@@ -82,6 +83,6 @@ for n in t.getGlyphOrder():
 for k in ['FractionRuleThickness','OverbarRuleThickness','UnderbarRuleThickness']:getattr(m.MathConstants,k).Value=86
 os=t['OS/2'];os.usWeightClass=700;os.fsSelection=(os.fsSelection&~64)|32;os.panose.bWeight=8
 t['head'].macStyle|=1
-for i,s in {2:'Bold',3:'JBM Math Bold 0.260',4:'JBM Math Bold',6:'JBMMath-Bold'}.items():t['name'].setName(s,i,3,1,1033)
+for i,s in {2:'Bold',3:'JBM Math Bold 0.261',4:'JBM Math Bold',6:'JBMMath-Bold'}.items():t['name'].setName(s,i,3,1,1033)
 t.save('JBMMath-Bold.ttf')
 print(counts)

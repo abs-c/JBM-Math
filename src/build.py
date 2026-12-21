@@ -57,6 +57,9 @@ def ring(x,y,a,b,t):
 # Explicit spaces are independent of automatic math glue.
 spaces={0x200b:0,0x2000:600,0x2001:1200,0x2002:600,0x2003:1200,0x2004:400,0x2005:300,0x2006:200,0x2007:600,0x2008:600,0x2009:200,0x200a:100,0x202f:200,0x205f:267,0x2060:0,0x2061:0,0x2062:0,0x2063:0,0x2064:0}
 for k,w in spaces.items():put('sp%04X'%k,TTGlyphPen(None),w,chr(k))
+from greek import OUTLINES
+for cp,outline in OUTLINES.items():
+    draw(c[cp],outline)
 # Variant Greek and letterlike symbols
 shape('ϵ','M511 550H323Q64 550 64 275Q64 0 323 0H511V77H323Q169 77 154 237H475V313H154Q169 473 323 473H511Z')
 shape('ϱ','M94 -180V349Q94 560 304 560Q510 560 510 350V200Q510 -10 311 -10Q227 -10 181 46V-15Q181 -105 271 -105H332V-180Z M181 202Q181 68 305 68Q420 68 420 200V351Q420 482 303 482Q181 482 181 351Z')
@@ -71,7 +74,7 @@ def styleglyph(ch,s):
     if s==0:return name(ch)
     n='m%d_%04X'%(s,ord(ch))
     if n not in f['hmtx'].metrics:
-        if ord(ch) in maps[s]:copy(n,maps[s][ord(ch)],s)
+        if ord(ch) in maps[s] and ord(ch) not in OUTLINES:copy(n,maps[s][ord(ch)],s)
         else:
             base_g=gly[name(ch)]
             path=pathops.Path()
@@ -617,8 +620,8 @@ feature zero {sub zero by zero.zero;} zero;
 feature dtls {sub i by dotlessi; sub j by uni0237; sub m1_0069 by m1_0131; sub m1_006A by m1_0237; sub m2_0069 by m2_0131; sub m2_006A by m2_0237; sub m3_0069 by m3_0131; sub m3_006A by m3_0237;'''+extra_dtls+'''} dtls;'''+ssty)
 nm=f['name'];nm.names=[r for r in nm.names if r.nameID in [0,13,14]]
 nm.setName('Copyright 2020 The JetBrains Mono Project Authors. Supplementary glyphs adapted from Noto Sans Math, Copyright 2022 Google LLC. All Rights Reserved.',0,3,1,1033)
-for i,s in {1:'JBM Math',2:'Regular',3:'JBM Math 0.260 JBM2304',4:'JBM Math',5:'Version 0.260',6:'JBMMath-Regular',9:'Derived from JetBrains Mono 2.304',10:'Independent mathematical typeface based on JetBrains Mono. Six tenths of an em per cell.'}.items():nm.setName(s,i,3,1,1033)
-f['head'].fontRevision=.260
+for i,s in {1:'JBM Math',2:'Regular',3:'JBM Math 0.261 JBM2304',4:'JBM Math',5:'Version 0.261',6:'JBMMath-Regular',9:'Derived from JetBrains Mono 2.304',10:'Independent mathematical typeface based on JetBrains Mono. Six tenths of an em per cell.'}.items():nm.setName(s,i,3,1,1033)
+f['head'].fontRevision=.261
 f['OS/2'].recalcUnicodeRanges(f)
 f['OS/2'].panose.bProportion=3
 dest=root/'JBMMath-Regular.ttf'

@@ -1,4 +1,4 @@
-"""Copy rebuilt deliverables into dist/ and stage the 0.260 archive for a GitHub Release."""
+"""Copy rebuilt deliverables into dist/ and stage the 0.261 archive for a GitHub Release."""
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -22,7 +22,7 @@ for name in (
         raise SystemExit(f'Missing build output: {deliverable}')
     (dist / name).write_bytes(deliverable.read_bytes())
 
-archive = dist / 'JBMMath-0.260.zip'
+archive = dist / 'JBMMath-0.261.zip'
 members = {
     'JBMMath-Regular.ttf': dist / 'JBMMath-Regular.ttf',
     'JBMMath-Bold.ttf': dist / 'JBMMath-Bold.ttf',

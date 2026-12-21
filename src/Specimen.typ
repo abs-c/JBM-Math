@@ -14,7 +14,7 @@
 #let eq(y,sz,e,col:ink)=at(36,y,block(width:488pt)[#set text(size:sz*1pt,fill:col)
 #align(center,e)])
 #let pagehead(i,topic)={
-  label(36,26,[JBM MATH   /   0.260],col:sea)
+  label(36,26,[JBM MATH   /   0.261],col:sea)
   label(524-5.4*topic.len(),26,topic)
   divider(46)
   divider(695)
@@ -22,7 +22,7 @@
   label(480,708,[#if i < 10 [0]#i / 15],col:sea)
 }
 #let band(y,s)={divider(y);label(36,y+13,s,col:sea)}
-#set document(title: "JBM Math  /  Type specimen 0.260")
+#set document(title: "JBM Math  /  Type specimen 0.261")
 #show heading: it => box(width:0pt,height:0pt)
 #let row(y,s,sz:17)=label(36,y,s,sz:sz,col:ink)
 #heading(level:1)[JBM Math] <p1>

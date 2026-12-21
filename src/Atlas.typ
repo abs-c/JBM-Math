@@ -5,7 +5,7 @@
 #let at(x,y,s)=place(top+left,dx:x*1pt,dy:y*1pt,s)
 #let label(x,y,s,col:ink,sz:9)=at(x,y,text(size:sz*1pt,fill:col,s))
 #let sheet(num,total,first,last,items)={
- label(28,24,"JBM MATH    /    0.260",col:sea)
+ label(28,24,"JBM MATH    /    0.261",col:sea)
  label(418,24,first+"    -    "+last)
  for i in range(13) {at(28,49+i*58,line(length:544pt,stroke:0.45pt+rgb("#C6D6D1")))}
  for (i,entry) in items.enumerate(){

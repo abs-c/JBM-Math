@@ -104,3 +104,27 @@ for cp in [int(s,16) for s in Path('sources/review220.tsv').read_text().split()]
     f['glyf'][c[cp]].draw(p.getPen(),f['glyf'])
     assert min(abs(q.area) for q in p.contours)>=1000,hex(cp)
 print('Mirror dimensions, 34 growing fences and 945 small-contour checks OK')
+
+# Compare actual outlines, since distinct glyph IDs can hide identical shapes.
+for weight in ('Regular', 'Bold'):
+    path = Path(f'JBMMath-{weight}.ttf')
+    face = TTFont(path)
+    hbface = hb.Font(hb.Face(path.read_bytes()))
+    for greek, latin in [(0x3b1, 97), (0x1d6c2, 0x1d41a),
+                         (0x1d6fc, 0x1d44e), (0x1d736, 0x1d482)]:
+        for offset, letter in [(0,'a'), (6,'n'), (12,'v'), (14,'o'),
+                               (16,'p'), (20,'u'), (22,'x')]:
+            for grade in range(3):
+                outlines = []
+                for cp in (greek + offset, latin + ord(letter) - 97):
+                    buf = hb.Buffer()
+                    buf.add_str(chr(cp))
+                    buf.guess_segment_properties()
+                    hb.shape(hbface, buf, {'ssty': grade})
+                    gid = buf.glyph_infos[0].codepoint
+                    assert gid and buf.glyph_positions[0].x_advance == 600
+                    glyph = face['glyf'][face.getGlyphName(gid)]
+                    outlines.append(glyph.getCoordinates(face['glyf'])[0])
+                assert outlines[0] != outlines[1], (weight, greek + offset, letter, grade)
+    face.close()
+print('Greek and Latin outlines distinct in both weights and all script sizes')
