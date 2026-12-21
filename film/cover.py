@@ -18,3 +18,7 @@ for j,(a,x,y) in enumerate(m.parsed(1)):
  m.put(a,1530+x*.202,878+y*.202,cols[[2,5,7,11,13,15,17][j]],a.width*.202)
 m.im.save('Cover.png')
 m.im.resize((800,450)).save('mini.png')
+# Extend the 16:9 cover by 180 px of matching paper at the top and bottom.
+cover4x3=Image.new('RGB',(1920,1440),m.P)
+cover4x3.paste(m.im,(0,180))
+cover4x3.save('Cover-4x3.png')

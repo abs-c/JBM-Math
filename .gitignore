@@ -42,6 +42,7 @@ __pycache__/
 !/film/README.md
 !/film/JBM-Math.mp4
 !/film/Cover.png
+!/film/Cover-4x3.png
 !/film/motion.py
 !/film/cover.py
 !/film/cuts.py
