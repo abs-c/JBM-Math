@@ -1,0 +1,50 @@
+# Keep the published tree deliberately small.
+/*
+!/.gitattributes
+!/.gitignore
+!/README.md
+!/OFL.txt
+!/requirements.txt
+!/docs/
+!/dist/
+!/film/
+!/src/
+
+# Local Python state.
+__pycache__/
+*.py[cod]
+.venv/
+
+# Rebuilt artifacts live in src/ while verifying; published copies live in dist/.
+/src/*.ttf
+/src/*.otf
+/src/*.pdf
+/src/*.svg
+/src/*.csv
+/src/validation.txt
+/src/*.aux
+/src/*.log
+/src/*.out
+/src/*.toc
+
+# LaTeX and LuaTeX auxiliaries.
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Film: keep only source, final film and cover.
+/film/*
+!/film/README.md
+!/film/JBM-Math.mp4
+!/film/Cover.png
+!/film/motion.py
+!/film/cover.py
+!/film/cuts.py
+!/film/rhythm.py
+!/film/score.py
+!/film/render.py
+!/film/gaussian.tex
