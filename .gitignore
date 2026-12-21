@@ -16,6 +16,7 @@ __pycache__/
 .venv/
 
 # Rebuilt artifacts live in src/ while verifying; published copies live in dist/.
+/dist/*.zip
 /src/*.ttf
 /src/*.otf
 /src/*.pdf

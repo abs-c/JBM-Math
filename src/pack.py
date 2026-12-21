@@ -1,4 +1,4 @@
-"""Copy rebuilt deliverables into dist/ and build the curated 0.260 archive."""
+"""Copy rebuilt deliverables into dist/ and stage the 0.260 archive for a GitHub Release."""
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 

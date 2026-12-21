@@ -50,7 +50,7 @@ JBM Math 是一套以 **JetBrains Mono 2.304** 为骨架的等宽 OpenType 数�
 - **[Atlas.pdf](../dist/Atlas.pdf)**：21 页字符图册，对应 2,472 个数学相关字符；绿色码位代表多格字形，组合记号以虚线圆为底。
 - **[Weights.pdf](../dist/Weights.pdf)**：上 Regular、下 Bold，便于核对笔画、数学字母、上下标与大算子的实际排印效果。
 - **[JBM-Math.mp4](../film/JBM-Math.mp4)**：46 秒宣传片，展示网格、字母、公式变形与字族能力。成片已去掉公式落定时底部的基线闪线。
-- **[JBMMath-0.260.zip](../dist/JBMMath-0.260.zip)**：面向使用者的完整发布包，不含构建中间文件。
+- **[JBMMath-0.260.zip](https://github.com/abs-c/JBM-Math/releases/latest)**：面向使用者的完整发布包，不含构建中间文件，随 GitHub Release 发布。
 
 仓库不包含各轮试验稿、旧版本安装包、日志、字体缓存或渲染中间帧。需要继续做验收时，可在 `src/` 中按下方命令重新生成对应文件。
 
