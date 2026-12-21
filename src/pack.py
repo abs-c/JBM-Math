@@ -11,6 +11,8 @@ film = root / 'film'
 for name in (
     'JBMMath-Regular.ttf',
     'JBMMath-Bold.ttf',
+    'JBMMath-Regular.otf',
+    'JBMMath-Bold.otf',
     'Specimen.pdf',
     'Atlas.pdf',
     'Weights.pdf',
@@ -24,6 +26,8 @@ archive = dist / 'JBMMath-0.260.zip'
 members = {
     'JBMMath-Regular.ttf': dist / 'JBMMath-Regular.ttf',
     'JBMMath-Bold.ttf': dist / 'JBMMath-Bold.ttf',
+    'JBMMath-Regular.otf': dist / 'JBMMath-Regular.otf',
+    'JBMMath-Bold.otf': dist / 'JBMMath-Bold.otf',
     'Specimen.pdf': dist / 'Specimen.pdf',
     'Atlas.pdf': dist / 'Atlas.pdf',
     'Weights.pdf': dist / 'Weights.pdf',

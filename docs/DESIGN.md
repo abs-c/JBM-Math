@@ -1,6 +1,6 @@
 # JBM Math 0.260 · 设计说明
 
-JBM Math 是一套以 **JetBrains Mono 2.304** 为骨架的等宽 OpenType 数学字体，提供 Regular 与 Bold 两个字重。设计目标很直接：让数学符号、公式与代码共享同一张等宽网格，同时保留数学排版需要的伸缩、定位与光学校正。
+JBM Math 是一套以 **JetBrains Mono 2.304** 为骨架的等宽 OpenType 数学字体，提供 Regular 与 Bold 两个字重，每个字重各有 TrueType（`.ttf`）与 CFF（`.otf`）两种轮廓格式。设计目标很直接：让数学符号、公式与代码共享同一张等宽网格，同时保留数学排版需要的伸缩、定位与光学校正。
 
 ## 设计概览
 
@@ -35,6 +35,7 @@ JBM Math 是一套以 **JetBrains Mono 2.304** 为骨架的等宽 OpenType 数�
 - `src/build.py` 从 Regular / Italic / Bold / Bold Italic 建立网格、数学字母、算子、积分与伸缩构件。
 - `src/optical.py` 结合其他上游字重生成 `ssty` 光学校正轮廓。
 - `src/bold.py` 以已生成的 Regular 为骨架，混入 JBM 原生粗体与独立校正后的数学字形，输出 Bold。
+- `src/build_otf.py` 将完成的 TTF 轮廓转换为 CFF 三次贝塞尔曲线，生成等价的 OTF；字形顺序、字宽、`cmap`、`GSUB` 与 `MATH` 表保持不变。
 
 ### 手绘与重绘
 
@@ -49,6 +50,7 @@ JBM Math 是一套以 **JetBrains Mono 2.304** 为骨架的等宽 OpenType 数�
 - **[Specimen.pdf](../dist/Specimen.pdf)**：15 页。先看封面、网格和字母，再看符号家族、伸缩构件、公式排版与上下标应用。
 - **[Atlas.pdf](../dist/Atlas.pdf)**：21 页字符图册，对应 2,472 个数学相关字符；绿色码位代表多格字形，组合记号以虚线圆为底。
 - **[Weights.pdf](../dist/Weights.pdf)**：上 Regular、下 Bold，便于核对笔画、数学字母、上下标与大算子的实际排印效果。
+- **OTF 版本**：`dist/JBMMath-Regular.otf` 与 `dist/JBMMath-Bold.otf` 是采用 CFF 轮廓的兼容版本，内容、字宽与 OpenType 数学表与对应 TTF 一致；安装时按软件链需要，在 TTF 与 OTF 两套中二选一。
 - **[JBM-Math.mp4](../film/JBM-Math.mp4)**：46 秒宣传片，展示网格、字母、公式变形与字族能力。成片已去掉公式落定时底部的基线闪线。
 - **[JBMMath-0.260.zip](https://github.com/abs-c/JBM-Math/releases/latest)**：面向使用者的完整发布包，不含构建中间文件，随 GitHub Release 发布。
 
@@ -62,7 +64,7 @@ JBM Math 是一套以 **JetBrains Mono 2.304** 为骨架的等宽 OpenType 数�
 python -m pip install -r requirements.txt
 cd src
 
-# 生成 Regular 与 Bold
+# 生成 Regular 与 Bold（TTF）
 python build.py
 python bold.py
 
@@ -70,6 +72,9 @@ python bold.py
 typst compile --font-path . Specimen.typ
 typst compile --font-path . Atlas.typ
 typst compile --font-path . Weights.typ
+
+# 生成对应字重的 CFF / OpenType 版本（OTF）
+python build_otf.py
 
 cd ..
 python src/pack.py
@@ -83,6 +88,7 @@ python check_weights.py   # 双线数字的光学与编码轮廓
 python check_optical.py   # ssty 与斜体偏移
 python verify.py          # 格宽、形状、变体、OpenType 特性与 PDF 字体
 python regression.py      # 跨引擎、拼接与渲染回归
+python check_otf.py       # OTF 与 TTF 的表结构、HarfBuzz 排版及 FreeType 加载一致性
 ```
 
 其余脚本（`check_atlas.py`、`audit.py`、`review.py`、`coverage_grid.py`、`spacing.py`、`weights.py`）用于生成覆盖表、检查图册栅格、比较旧版和记录统计，默认从 `src/` 运行。它们写出的 CSV、SVG、PNG、PDF 等属于本地验证结果，已由 `.gitignore` 排除，不会混入发布树。
