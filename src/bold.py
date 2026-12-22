@@ -61,7 +61,7 @@ for n in sorted(set(cm.values())|stretch|set(pairs)|{x for x in t.getGlyphOrder(
     face=extra[int(root.startswith('m3_'))]
     code=int(root[3:7],16) if root.startswith(('m2_','m3_')) else None
     ref=face.getBestCmap().get(code)
-    if ref and code not in OUTLINES and not root.endswith('.dtls') and not face['glyf'][ref].isComposite():
+    if ref and root != "m3_03D5" and code not in OUTLINES and not root.endswith('.dtls') and not face['glyf'][ref].isComposite():
         z=deepcopy(face['glyf'][ref]);z.removeHinting()
         if sep:z=stroke(z,4 if sub=='1' else 7,True)
         kind='extra'

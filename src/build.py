@@ -90,6 +90,22 @@ def styleglyph(ch,s):
             slant=math.tan(math.radians(9)) if s%2 else 0
             path.draw(TransformPen(p,(1,0,slant,1,-300*slant,0)))
             put(n,p)
+        if ch == 'ϕ' and s % 2:
+            # Keep both counters and the bowl of JBM 2.304. Extend the
+            # central stroke at 9 degrees in place of the two curved tails.
+            g = gly[n]
+            assert g.endPtsOfContours == [33, 41, 49]
+            dx = round(180 * math.tan(math.radians(9)))
+            for tip, join, sign in [(0, 1, -1), (26, 25, -1), (9, 8, 1), (17, 18, 1)]:
+                x, y = g.coordinates[join]
+                g.coordinates[tip] = x + sign * dx, y + sign * 180
+                assert g.flags[tip] & 1
+            for start, stop in [(27, 34), (10, 17)]:
+                for j in reversed(range(start, stop)):
+                    del g.coordinates[j]
+                del g.flags[start:stop]
+                g.endPtsOfContours = [i - (stop - start) for i in g.endPtsOfContours]
+            put(n, g)
         if s%2:
             g=gly[n];ic[n]=max(0,g.xMax-565)
     return n
